@@ -106,6 +106,20 @@ export default async function (eleventyConfig) {
 
   // Full list of CFP-affiliated works from OpenAlex (empty if it could not be fetched)
   const { list: cfpWorks } = await loadCfpPublications(people, site.publications);
+  // Journal names: OpenAlex sometimes gives "Physical review. B./Physical review. B", "arXiv (Cornell University)"…
+  const venueNames = fs.existsSync(path.join(CONTENT, "venue-names.yml")) ? readYaml("venue-names.yml") || {} : {};
+  const fixVenue = (j) => {
+    if (!j) return j;
+    j = String(j).replace(/^([^/]+?)\.?\/\1\.?(?=\s|$)/i, "$1");                       // "X./X" → "X"
+    for (const [from, to] of Object.entries(venueNames))
+      if (j.toLowerCase().startsWith(String(from).toLowerCase())) { j = to + j.slice(String(from).length); break; }
+    j = j.replace(/^Physical review\.? ([A-Z])\b\.?/, "Physical Review $1")                // "Physical review. B" → "Physical Review B"
+         .replace(/^Physical review letters\b/i, "Physical Review Letters").replace(/^Physical review research\b/i, "Physical Review Research");
+    return j.trim();
+  };
+  for (const w of cfpWorks) w.journal = fixVenue(w.journal);
+  for (const p of people) for (const x of p.publications) x.journal = fixVenue(x.journal);
+  for (const e of publications) e.journal = fixVenue(e.journal);
   // Authors: full list, CFP members highlighted and linked to their profile.
   // Very long lists (collaborations) show the first authors plus the CFP members, with the rest behind "show all".
   const memberByOrcid = new Map(people.filter((p) => p.orcid).map((p) => [p.orcid, p]));
@@ -124,7 +138,8 @@ export default async function (eleventyConfig) {
   for (const w of cfpWorks) {
     // CFP members are shown with the name from their profile (OpenAlex sometimes merges
     // author records and shows someone else's name); placeholder authors are dropped.
-    const all = w.authors.filter((a) => !/^(anonymous|unknown|n\/a)$/i.test((a.name || "").trim()))
+    const all = w.authors.filter((a) => !/^(anonymous|unknown|n\/a)$/i.test((a.name || "").trim())
+                                 && !/[\/|]|\b(univ|universidade|university|institut|department|departamento|faculdade|faculty)\b/i.test(a.name || ""))   // affiliations OpenAlex took for authors
       .map((a, i) => {
         // by ORCID; else a manual fix; else an author with CFP affiliation whose name matches a member
         const m = memberByOrcid.get(a.orcid) || a.fixMember || (a.cfp && !memberByOrcid.has(a.orcid) ? memberFor({ name: a.name.includes(",") ? a.name.split(",").reverse().join(" ") : a.name }) : null);

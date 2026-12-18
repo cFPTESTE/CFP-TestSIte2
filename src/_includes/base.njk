@@ -19,7 +19,8 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="{{ site.name }} home">
-      {% if logos.cfp %}{% if not site.theme and logos["cfp-white"] %}<img class="brand-logo" src="{{ logos['cfp-white'] }}" alt="{{ site.name }}" width="438" height="36">
+      {% if logos["cfp-icon"] %}<img class="brand-mark" src="{{ logos['cfp-icon'] }}" alt="" width="38" height="38"><span class="brand-text"><b>{{ site.name }}</b><small>{{ site.tagline }}</small></span>
+      {% elif logos.cfp %}{% if not site.theme and logos["cfp-white"] %}<img class="brand-logo" src="{{ logos['cfp-white'] }}" alt="{{ site.name }}" width="438" height="36">
       {% else %}<picture>{% if logos["cfp-white"] %}<source srcset="{{ logos['cfp-white'] }}" media="(prefers-color-scheme: dark)">{% endif %}<img class="brand-logo" src="{{ logos.cfp }}" alt="{{ site.name }}" width="438" height="36"></picture>{% endif %}
       {% else %}<span><b>{{ site.name }}</b><small>{{ site.tagline }}</small></span>{% endif %}
     </a>

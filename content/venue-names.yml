@@ -1,0 +1,13 @@
+# Corrections to journal names as OpenAlex gives them (left) → as the site shows them (right).
+# A name is corrected when the journal shown on the site starts with the text on the left
+# (capitals don't matter); volume and page numbers after it are kept.
+# Common cases are already fixed automatically ("Physical review. B./Physical review. B" → "Physical Review B").
+"Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields": Physical Review D
+"Physical review. D. Particles, fields, gravitation, and cosmology": Physical Review D
+"arXiv (Cornell University)": arXiv
+"Chaos An Interdisciplinary Journal of Nonlinear Science": Chaos
+"Journal of Physics Condensed Matter": "Journal of Physics: Condensed Matter"
+"Journal of Physics Conference Series": "Journal of Physics: Conference Series"
+"Journal of Physics A Mathematical and Theoretical": "Journal of Physics A: Mathematical and Theoretical"
+"Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)": RCAAP repository
+"WORLD SCIENTIFIC eBooks": World Scientific
