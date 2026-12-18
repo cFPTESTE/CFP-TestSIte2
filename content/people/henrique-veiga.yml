@@ -1,0 +1,27 @@
+name: Henrique Veiga
+category: phd
+member_since: 2021   # first year in the CFP team lists (as "Henrique Jorge"); papers before this are not counted as CFP work
+areas:
+- quantum-materials
+affiliation: University of York
+keywords:
+- Quantum transport
+- Disordered systems
+email: up201805202@edu.fc.up.pt
+office: FC3 – 332
+orcid: 0000-0002-7630-4073
+bio: |
+  Henrique Veiga is a PhD student at the University of Porto, working in theoretical condensed-matter physics. His research is focused on real-space numerical methods that can simulate quantum materials at very large scales.
+publications:
+- title: ''
+  journal: SciPost Physics 17, 149 (2024)
+  year: 2024
+  url: https://scipost.org/SciPostPhys.17.6.149
+- title: ''
+  journal: Physical Review Research
+  year: null
+  url: https://doi.org/10.1103/qb1w-44r1
+- title: ''
+  journal: Physical Review B
+  year: null
+  url: https://doi.org/10.1103/bhg8-c3rw

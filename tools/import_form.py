@@ -3,6 +3,7 @@ Import new answers from the Google Form into content/people/.
 
 Usage:
     python3 tools/import_form.py "Informação para o site do centro de física do Porto (Responses).xlsx"
+    python3 tools/import_form.py "Informação para o site do centro de física do Porto.csv"   (Google Forms CSV export)
 
 - Creates content/people/<name>.yml for each answer.
 - An existing file is only replaced if it is still a placeholder (pending: true),
@@ -32,7 +33,7 @@ THEME_TO_AREA = {
 }
 THEME_TO_AREA = {k.lower(): v for k, v in THEME_TO_AREA.items()}
 LINK_LABELS = [("inspirehep", "INSPIRE-HEP"), ("scholar.google", "Google Scholar"), ("scopus", "Scopus"),
-               ("webofscience", "Web of Science"), ("linkedin", "LinkedIn"), ("sigarra", "SIGARRA"), ("github", "GitHub")]
+               ("webofscience", "Web of Science"), ("linkedin", "LinkedIn"), ("sigarra", "SIGARRA"), ("cienciavitae", "CiênciaVitae"), ("github", "GitHub")]
 
 
 def slug(s):
@@ -55,8 +56,12 @@ yaml.add_representer(Block, lambda d, s: d.represent_scalar("tag:yaml.org,2002:s
 
 
 def main(path, overwrite=False):
-    ws = openpyxl.load_workbook(path, read_only=True).active
-    rows = list(ws.iter_rows(values_only=True))
+    if path.lower().endswith(".csv"):
+        import csv
+        rows = list(csv.reader(open(path, encoding="utf-8-sig")))
+    else:
+        ws = openpyxl.load_workbook(path, read_only=True).active
+        rows = list(ws.iter_rows(values_only=True))
     H = rows[0]
     C = {k: col(H, v) for k, v in dict(name="Nome", cat="Categoria", aff="Afiliação", bio="Breve biografia",
          arts="1-5 links", themes="Principais temas", kw="Keywords", orcid="Link Orcid", links="Outros links",

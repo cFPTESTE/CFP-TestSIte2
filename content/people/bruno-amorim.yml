@@ -3,6 +3,47 @@ category: researcher
 member_since: 2024   # first year in the CFP team lists; papers before this are not counted as CFP work
 areas:
 - quantum-materials
-pending: true
-orcid: 0000-0001-8566-0718   # found in INSPIRE/Crossref, please confirm
-photo: ''
+affiliation: LaPMET
+keywords:
+- Graphene
+- Quasiperiodicity
+- Electron-electron interactions
+- Electronic transport
+- High-harmonic generation
+email: bamorim@fc.up.pt
+office: FC3 – 320
+orcid: 0000-0001-8566-0718
+links:
+- label: Personal page
+  url: https://amorimbruno.weebly.com
+- label: Google Scholar
+  url: https://scholar.google.com/citations?user=XiBJbmoAAAAJ
+- label: CiênciaVitae
+  url: https://www.cienciavitae.pt/2719-66F6-A004
+- label: Scopus
+  url: https://www.scopus.com/authid/detail.uri?authorId=55325775100
+- label: Web of Science
+  url: https://www.webofscience.com/wos/author/record/J-5018-2015
+bio: |
+  Bruno Amorim is a theoretical physicist working on condensed matter physics. He completed his PhD in Condensed Matter Physics and Nanotechnology at Universidad Autónoma de Madrid in 2016. During 2016 he was a visiting researcher at the International Iberian Nanotechnology Laboratory (INL) and an assistant researcher at the Centre of Physics of the University of Minho. Between 2016 and 2018 he was a Marie Skłodowska-Curie postdoctoral fellow at Instituto Superior Técnico. From 2019 to 2024 he was a Junior Researcher at the Centre of Physics of the Universities of Minho and Porto, and from September to December 2024 a Research Fellow at INL. In December 2024 he was hired as an Assistant Researcher at FCUP. He works in the field of quantum materials, applying methods of many-body quantum physics to the theoretical study of two-dimensional and layered materials, quasiperiodic moiré systems, nanophotonics, non-equilibrium quantum physics and strong-field physics.
+publications:
+- title: Topological strong-field physics on sub-laser-cycle timescale
+  journal: Nature Photonics 13, 849–854 (2019)
+  year: 2019
+  url: https://doi.org/10.1038/s41566-019-0516-1
+- title: Incommensurability-induced sub-ballistic narrow-band-states in twisted bilayer graphene
+  journal: 2D Materials 9, 011001 (2022)
+  year: 2022
+  url: https://doi.org/10.1088/2053-1583/ac3259
+- title: Critical phase dualities in 1D exactly-solvable quasiperiodic models
+  journal: Phys. Rev. Lett. 131, 186303 (2023)
+  year: 2023
+  url: https://doi.org/10.1103/PhysRevLett.131.186303
+- title: Subcycle dynamics of excitons under strong laser fields
+  journal: Science Advances 10, eadn6985 (2024)
+  year: 2024
+  url: https://doi.org/10.1126/sciadv.adn6985
+- title: Incommensurability enabled quasi-fractal order in 1D narrow-band moiré systems
+  journal: Nature Physics 20, 1933–1940 (2024)
+  year: 2024
+  url: https://doi.org/10.1038/s41567-024-02662-2
